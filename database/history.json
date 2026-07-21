@@ -1,0 +1,14 @@
+[
+    {
+        "timestamp": "2026-07-21 12:27:50",
+        "type": "Register",
+        "description": "New user Meeravali Shaik registered.",
+        "user": "meeravalisk2999@gmail.com"
+    },
+    {
+        "timestamp": "2026-07-21 12:28:13",
+        "type": "Login",
+        "description": "User Meeravali Shaik logged in.",
+        "user": "meeravalisk2999@gmail.com"
+    }
+]

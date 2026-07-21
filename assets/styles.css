@@ -1,0 +1,133 @@
+/* Glassmorphism UI and Modern Blue Theme */
+
+:root {
+    --primary-color: #0066cc;
+    --secondary-color: #003366;
+    --background-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: rgba(255, 255, 255, 0.5);
+    --text-color: #333333;
+    --text-muted: #666666;
+}
+
+body {
+    background: var(--background-gradient);
+    color: var(--text-color);
+    font-family: 'Inter', 'Roboto', sans-serif;
+}
+
+/* Streamlit main background override */
+.stApp {
+    background: var(--background-gradient);
+}
+
+/* Sidebar styling */
+[data-testid="stSidebar"] {
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid var(--card-border);
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.glass-card h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+/* Metric styling */
+div[data-testid="stMetricValue"] {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* Buttons */
+.stButton>button {
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 8px;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.stButton>button:hover {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+}
+
+/* Input fields */
+.stTextInput>div>div>input, .stSelectbox>div>div>div {
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.stTextInput>div>div>input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.2);
+}
+
+/* DataFrame/Table styling */
+[data-testid="stDataFrame"] {
+    background: white;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+/* Custom classes for login page */
+.login-header {
+    text-align: center;
+    color: var(--secondary-color);
+    margin-bottom: 2rem;
+}
+
+/* Dark mode basic compatibility via media queries */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background-gradient: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        --card-bg: rgba(31, 41, 55, 0.7);
+        --card-border: rgba(75, 85, 99, 0.5);
+        --text-color: #f3f4f6;
+        --text-muted: #9ca3af;
+        --primary-color: #3b82f6;
+        --secondary-color: #60a5fa;
+    }
+    
+    .stApp {
+        background: var(--background-gradient);
+    }
+    
+    [data-testid="stSidebar"] {
+        background-color: rgba(17, 24, 39, 0.4);
+    }
+    
+    .stTextInput>div>div>input, .stSelectbox>div>div>div {
+        background-color: rgba(31, 41, 55, 0.8);
+        color: white;
+        border: 1px solid #4b5563;
+    }
+    
+    [data-testid="stDataFrame"] {
+        background: #1f2937;
+    }
+}
